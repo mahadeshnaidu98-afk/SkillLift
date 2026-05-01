@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Skill Lift Platform — Identify skill gaps, get personalized course recommendations, and find matching job opportunities.">
+    <title>Skill Lift Platform — Rise Above Unemployment</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- TOAST CONTAINER                                                    -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <div id="toast-container"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- NAVIGATION                                                         -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <nav id="main-nav" class="nav hidden">
+        <div class="nav-inner">
+            <a href="#" class="nav-brand" id="nav-brand">
+                <i data-lucide="rocket" class="brand-icon"></i>
+                <span class="brand-text">Skill<span class="brand-accent">Lift</span></span>
+            </a>
+
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#/dashboard" class="nav-link" data-page="dashboard">
+                    <i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+                <li><a href="#/assessment" class="nav-link" data-page="assessment">
+                    <i data-lucide="clipboard-check"></i> Assessment</a></li>
+                <li><a href="#/recommendations" class="nav-link" data-page="recommendations">
+                    <i data-lucide="sparkles"></i> Recommendations</a></li>
+                <li><a href="#/profile" class="nav-link" data-page="profile">
+                    <i data-lucide="user-circle"></i> Profile</a></li>
+                <li id="admin-nav-item" class="hidden"><a href="#/admin" class="nav-link" data-page="admin">
+                    <i data-lucide="shield"></i> Admin</a></li>
+                <li><a href="#" class="nav-link" id="logout-btn">
+                    <i data-lucide="log-out"></i> Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- MAIN CONTENT                                                       -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <main id="app-content">
+
+        <!-- AUTH PAGE ──────────────────────────────────────────────────── -->
+        <section id="page-auth" class="page page-auth active">
+            <div class="auth-container">
+                <div class="auth-hero">
+                    <div class="hero-glow"></div>
+                    <i data-lucide="rocket" class="hero-icon"></i>
+                    <h1 class="hero-title">Skill<span class="brand-accent">Lift</span></h1>
+                    <p class="hero-subtitle">Rise above unemployment. Discover your skill gaps, learn what matters, and land your dream job.</p>
+                    <div class="hero-stats">
+                        <div class="stat"><span class="stat-number">20+</span><span class="stat-label">Skills</span></div>
+                        <div class="stat"><span class="stat-number">30+</span><span class="stat-label">Courses</span></div>
+                        <div class="stat"><span class="stat-number">15+</span><span class="stat-label">Jobs</span></div>
+                    </div>
+                </div>
+
+                <div class="auth-form-wrap">
+                    <!-- Login Form -->
+                    <div id="login-form-section" class="auth-section">
+                        <h2>Welcome Back</h2>
+                        <p class="auth-desc">Sign in to continue your journey</p>
+                        <form id="login-form" autocomplete="on">
+                            <div class="form-group">
+                                <label for="login-email">Email</label>
+                                <div class="input-icon">
+                                    <i data-lucide="mail"></i>
+                                    <input type="email" id="login-email" placeholder="you@example.com" required autocomplete="email">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password">Password</label>
+                                <div class="input-icon">
+                                    <i data-lucide="lock"></i>
+                                    <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn">
+                                <i data-lucide="log-in"></i> Sign In
+                            </button>
+                        </form>
+                        <p class="auth-switch">Don't have an account? <a href="#" id="show-register">Sign Up</a></p>
+                    </div>
+
+                    <!-- Register Form -->
+                    <div id="register-form-section" class="auth-section hidden">
+                        <h2>Create Account</h2>
+                        <p class="auth-desc">Start your skill-building journey</p>
+                        <form id="register-form" autocomplete="on">
+                            <div class="form-group">
+                                <label for="register-name">Full Name</label>
+                                <div class="input-icon">
+                                    <i data-lucide="user"></i>
+                                    <input type="text" id="register-name" placeholder="John Doe" required autocomplete="name">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-email">Email</label>
+                                <div class="input-icon">
+                                    <i data-lucide="mail"></i>
+                                    <input type="email" id="register-email" placeholder="you@example.com" required autocomplete="email">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-password">Password</label>
+                                <div class="input-icon">
+                                    <i data-lucide="lock"></i>
+                                    <input type="password" id="register-password" placeholder="Min 6 characters" required minlength="6" autocomplete="new-password">
+                                </div>
+                                <div class="password-strength" id="password-strength">
+                                    <div class="strength-bar" id="strength-bar"></div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block" id="register-submit-btn">
+                                <i data-lucide="user-plus"></i> Create Account
+                            </button>
+                        </form>
+                        <p class="auth-switch">Already have an account? <a href="#" id="show-login">Sign In</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DASHBOARD PAGE ─────────────────────────────────────────────── -->
+        <section id="page-dashboard" class="page hidden">
+            <div class="container">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Dashboard</h1>
+                        <p class="page-subtitle" id="dashboard-greeting">Welcome back!</p>
+                    </div>
+                    <a href="#/assessment" class="btn btn-primary" id="dashboard-take-assessment-btn">
+                        <i data-lucide="clipboard-check"></i> Take Assessment
+                    </a>
+                </div>
+
+                <!-- Stats Row -->
+                <div class="stats-grid" id="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-card-icon bg-purple"><i data-lucide="brain"></i></div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-value" id="stat-my-skills">0</span>
+                            <span class="stat-card-label">Your Skills</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon bg-orange"><i data-lucide="alert-triangle"></i></div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-value" id="stat-gaps">0</span>
+                            <span class="stat-card-label">Skill Gaps</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon bg-cyan"><i data-lucide="graduation-cap"></i></div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-value" id="stat-courses">0</span>
+                            <span class="stat-card-label">Recommended Courses</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon bg-green"><i data-lucide="briefcase"></i></div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-value" id="stat-jobs">0</span>
+                            <span class="stat-card-label">Matching Jobs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Skills Summary -->
+                    <div class="card" id="dashboard-skills-card">
+                        <div class="card-header">
+                            <h2><i data-lucide="bar-chart-3"></i> Your Skills</h2>
+                            <a href="#/assessment" class="btn btn-sm btn-outline">Update</a>
+                        </div>
+                        <div class="card-body" id="dashboard-skills-list">
+                            <div class="empty-state">
+                                <i data-lucide="clipboard-list"></i>
+                                <p>No skills yet. Take an assessment to get started!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skill Gaps -->
+                    <div class="card" id="dashboard-gaps-card">
+                        <div class="card-header">
+                            <h2><i data-lucide="puzzle"></i> Skill Gaps</h2>
+                        </div>
+                        <div class="card-body" id="dashboard-gaps-list">
+                            <div class="empty-state">
+                                <i data-lucide="check-circle-2"></i>
+                                <p>Complete an assessment to see your skill gaps.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Course Recommendations -->
+                    <div class="card" id="dashboard-courses-card">
+                        <div class="card-header">
+                            <h2><i data-lucide="book-open"></i> Top Courses For You</h2>
+                            <a href="#/recommendations" class="btn btn-sm btn-outline">View All</a>
+                        </div>
+                        <div class="card-body" id="dashboard-courses-list">
+                            <div class="empty-state">
+                                <i data-lucide="book-open"></i>
+                                <p>Course recommendations will appear here.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Job Matches -->
+                    <div class="card" id="dashboard-jobs-card">
+                        <div class="card-header">
+                            <h2><i data-lucide="briefcase"></i> Top Job Matches</h2>
+                            <a href="#/recommendations" class="btn btn-sm btn-outline">View All</a>
+                        </div>
+                        <div class="card-body" id="dashboard-jobs-list">
+                            <div class="empty-state">
+                                <i data-lucide="briefcase"></i>
+                                <p>Job matches will appear after your assessment.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ASSESSMENT PAGE ────────────────────────────────────────────── -->
+        <section id="page-assessment" class="page hidden">
+            <div class="container">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Skill Assessment</h1>
+                        <p class="page-subtitle">Select the skills you have and rate your proficiency level.</p>
+                    </div>
+                </div>
+
+                <!-- Progress -->
+                <div class="assessment-progress" id="assessment-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="assessment-progress-fill" style="width: 0%"></div>
+                    </div>
+                    <span class="progress-text" id="assessment-progress-text">0 skills selected</span>
+                </div>
+
+                <!-- Search -->
+                <div class="search-bar" id="assessment-search-wrap">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="assessment-search" placeholder="Search skills...">
+                </div>
+
+                <!-- Skill Categories -->
+                <div id="assessment-categories" class="assessment-categories">
+                    <!-- Dynamically filled -->
+                </div>
+
+                <div class="assessment-actions">
+                    <button class="btn btn-primary btn-lg" id="assessment-submit-btn">
+                        <i data-lucide="check-circle"></i> Save Assessment
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECOMMENDATIONS PAGE ───────────────────────────────────────── -->
+        <section id="page-recommendations" class="page hidden">
+            <div class="container">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Recommendations</h1>
+                        <p class="page-subtitle">Personalized courses and job opportunities based on your skill profile.</p>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs" id="rec-tabs">
+                    <button class="tab active" data-tab="rec-courses" id="rec-tab-courses">
+                        <i data-lucide="graduation-cap"></i> Courses
+                    </button>
+                    <button class="tab" data-tab="rec-jobs" id="rec-tab-jobs">
+                        <i data-lucide="briefcase"></i> Jobs
+                    </button>
+                </div>
+
+                <!-- Courses Tab -->
+                <div class="tab-content active" id="rec-courses">
+                    <div class="filter-row" id="course-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="skill_gap">Skill Gaps</button>
+                        <button class="filter-btn" data-filter="skill_upgrade">Upgrades</button>
+                    </div>
+                    <div id="rec-courses-list" class="recommendations-grid">
+                        <div class="empty-state">
+                            <i data-lucide="book-open"></i>
+                            <p>Complete an assessment to get course recommendations.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jobs Tab -->
+                <div class="tab-content" id="rec-jobs">
+                    <div id="rec-jobs-list" class="recommendations-grid">
+                        <div class="empty-state">
+                            <i data-lucide="briefcase"></i>
+                            <p>Complete an assessment to get job recommendations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROFILE PAGE ──────────────────────────────────────────────── -->
+        <section id="page-profile" class="page hidden">
+            <div class="container">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Your Profile</h1>
+                        <p class="page-subtitle">Manage your personal details and skills.</p>
+                    </div>
+                </div>
+
+                <div class="profile-grid">
+                    <!-- Profile Details Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2><i data-lucide="user"></i> Personal Details</h2>
+                        </div>
+                        <div class="card-body">
+                            <form id="profile-form">
+                                <div class="form-group">
+                                    <label for="profile-name">Full Name</label>
+                                    <input type="text" id="profile-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-email">Email</label>
+                                    <input type="email" id="profile-email" disabled>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-education">Education</label>
+                                    <input type="text" id="profile-education" placeholder="e.g., BSc Computer Science">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-interests">Career Interests</label>
+                                    <input type="text" id="profile-interests" placeholder="e.g., Web Dev, Data Science">
+                                </div>
+                                <button type="submit" class="btn btn-primary" id="profile-save-btn">
+                                    <i data-lucide="save"></i> Save Changes
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Skills Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2><i data-lucide="award"></i> Your Skills</h2>
+                            <a href="#/assessment" class="btn btn-sm btn-outline">Update Skills</a>
+                        </div>
+                        <div class="card-body" id="profile-skills-list">
+                            <div class="empty-state">
+                                <i data-lucide="clipboard-list"></i>
+                                <p>No skills added yet.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN PAGE ─────────────────────────────────────────────────── -->
+        <section id="page-admin" class="page hidden">
+            <div class="container">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Admin Dashboard</h1>
+                        <p class="page-subtitle">Manage platform content and view analytics.</p>
+                    </div>
+                </div>
+
+                <!-- Admin Stats -->
+                <div class="stats-grid" id="admin-stats">
+                    <div class="stat-card">
+                        <div class="stat-card-icon bg-purple"><i data-lucide="users"></i></div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-value" id="admin-stat-users">0</span>
+                            <span class="stat-card-label">Users</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon bg-cyan"><i data-lucide="brain"></i></div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-value" id="admin-stat-skills">0</span>
+                            <span class="stat-card-label">Skills</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon bg-green"><i data-lucide="graduation-cap"></i></div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-value" id="admin-stat-courses">0</span>
+                            <span class="stat-card-label">Courses</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon bg-orange"><i data-lucide="briefcase"></i></div>
+                        <div class="stat-card-info">
+                            <span class="stat-card-value" id="admin-stat-jobs">0</span>
+                            <span class="stat-card-label">Jobs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Tabs -->
+                <div class="tabs" id="admin-tabs">
+                    <button class="tab active" data-tab="admin-skills-tab" id="admin-tab-skills">
+                        <i data-lucide="brain"></i> Skills
+                    </button>
+                    <button class="tab" data-tab="admin-courses-tab" id="admin-tab-courses">
+                        <i data-lucide="graduation-cap"></i> Courses
+                    </button>
+                    <button class="tab" data-tab="admin-jobs-tab" id="admin-tab-jobs">
+                        <i data-lucide="briefcase"></i> Jobs
+                    </button>
+                    <button class="tab" data-tab="admin-analytics-tab" id="admin-tab-analytics">
+                        <i data-lucide="bar-chart-3"></i> Analytics
+                    </button>
+                </div>
+
+                <!-- Skills Management -->
+                <div class="tab-content active" id="admin-skills-tab">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Manage Skills</h2>
+                            <button class="btn btn-primary btn-sm" id="admin-add-skill-btn">
+                                <i data-lucide="plus"></i> Add Skill
+                            </button>
+                        </div>
+                        <div class="card-body table-wrap">
+                            <table class="data-table" id="admin-skills-table">
+                                <thead>
+                                    <tr><th>ID</th><th>Skill Name</th><th>Category</th><th>Actions</th></tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Courses Management -->
+                <div class="tab-content" id="admin-courses-tab">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Manage Courses</h2>
+                            <button class="btn btn-primary btn-sm" id="admin-add-course-btn">
+                                <i data-lucide="plus"></i> Add Course
+                            </button>
+                        </div>
+                        <div class="card-body table-wrap">
+                            <table class="data-table" id="admin-courses-table">
+                                <thead>
+                                    <tr><th>ID</th><th>Course Name</th><th>Skill</th><th>Level</th><th>Provider</th><th>Actions</th></tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jobs Management -->
+                <div class="tab-content" id="admin-jobs-tab">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Manage Jobs</h2>
+                            <button class="btn btn-primary btn-sm" id="admin-add-job-btn">
+                                <i data-lucide="plus"></i> Add Job
+                            </button>
+                        </div>
+                        <div class="card-body table-wrap">
+                            <table class="data-table" id="admin-jobs-table">
+                                <thead>
+                                    <tr><th>ID</th><th>Job Title</th><th>Company</th><th>Location</th><th>Skills</th><th>Actions</th></tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics -->
+                <div class="tab-content" id="admin-analytics-tab">
+                    <div class="analytics-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2><i data-lucide="trending-up"></i> Top Skills</h2>
+                            </div>
+                            <div class="card-body" id="analytics-top-skills">
+                                <!-- Chart bars rendered here -->
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h2><i data-lucide="pie-chart"></i> Skill Level Distribution</h2>
+                            </div>
+                            <div class="card-body" id="analytics-level-dist">
+                                <!-- Distribution rendered here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- MODAL                                                              -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <div class="modal-overlay hidden" id="modal-overlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Modal</h3>
+                <button class="modal-close" id="modal-close"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Dynamic content -->
+            </div>
+            <div class="modal-footer" id="modal-footer">
+                <button class="btn btn-outline" id="modal-cancel">Cancel</button>
+                <button class="btn btn-primary" id="modal-confirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- SCRIPTS                                                            -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/assessment.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/recommendations.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>
